@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Resin - Admin Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "inverse-surface": "#30312e",
+                            "outline-variant": "#d0c5af",
+                            "surface-container-lowest": "#ffffff",
+                            "background": "#fbf9f5",
+                            "surface-container": "#efeeea",
+                            "on-primary-fixed-variant": "#574500",
+                            "on-secondary-container": "#636262",
+                            "surface-container-low": "#f5f3ef",
+                            "surface": "#fbf9f5",
+                            "on-primary": "#ffffff",
+                            "secondary-container": "#e2dfde",
+                            "on-tertiary-fixed": "#1d1c16",
+                            "on-primary-fixed": "#241a00",
+                            "inverse-on-surface": "#f2f0ed",
+                            "inverse-primary": "#e9c349",
+                            "surface-dim": "#dbdad6",
+                            "primary": "#735c00",
+                            "on-primary-container": "#554300",
+                            "on-secondary-fixed-variant": "#474746",
+                            "on-tertiary-fixed-variant": "#494740",
+                            "on-tertiary": "#ffffff",
+                            "on-error": "#ffffff",
+                            "tertiary-fixed": "#e7e2d8",
+                            "primary-fixed-dim": "#e9c349",
+                            "surface-container-highest": "#e4e2de",
+                            "error-container": "#ffdad6",
+                            "surface-bright": "#fbf9f5",
+                            "on-secondary": "#ffffff",
+                            "outline": "#7f7663",
+                            "on-surface": "#1b1c1a",
+                            "secondary-fixed-dim": "#c8c6c5",
+                            "on-surface-variant": "#4d4635",
+                            "tertiary": "#615e57",
+                            "on-error-container": "#93000a",
+                            "secondary": "#5f5e5e",
+                            "primary-container": "#d4af37",
+                            "tertiary-container": "#b7b3aa",
+                            "on-background": "#1b1c1a",
+                            "primary-fixed": "#ffe088",
+                            "surface-tint": "#735c00",
+                            "on-secondary-fixed": "#1c1b1b",
+                            "tertiary-fixed-dim": "#cac6bd",
+                            "surface-container-high": "#eae8e4",
+                            "surface-variant": "#e4e2de",
+                            "error": "#ba1a1a",
+                            "on-tertiary-container": "#47453e",
+                            "secondary-fixed": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                    },
+                    "spacing": {
+                            "gutter": "24px",
+                            "margin-mobile": "20px",
+                            "margin-desktop": "64px",
+                            "section-gap": "120px",
+                            "container-max": "1280px",
+                            "unit": "8px"
+                    },
+                    "fontFamily": {
+                            "headline-sm": [
+                                    "Playfair Display"
+                            ],
+                            "label-caps": [
+                                    "Inter"
+                            ],
+                            "display-lg": [
+                                    "Playfair Display"
+                            ],
+                            "button": [
+                                    "Inter"
+                            ],
+                            "body-md": [
+                                    "Inter"
+                            ],
+                            "display-lg-mobile": [
+                                    "Playfair Display"
+                            ],
+                            "headline-md": [
+                                    "Playfair Display"
+                            ],
+                            "body-lg": [
+                                    "Inter"
+                            ]
+                    },
+                    "fontSize": {
+                            "headline-sm": [
+                                    "24px",
+                                    {
+                                            "lineHeight": "1.4",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "label-caps": [
+                                    "12px",
+                                    {
+                                            "lineHeight": "1",
+                                            "letterSpacing": "0.1em",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "display-lg": [
+                                    "48px",
+                                    {
+                                            "lineHeight": "1.1",
+                                            "letterSpacing": "-0.02em",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "button": [
+                                    "14px",
+                                    {
+                                            "lineHeight": "1",
+                                            "letterSpacing": "0.05em",
+                                            "fontWeight": "500"
+                                    }
+                            ],
+                            "body-md": [
+                                    "16px",
+                                    {
+                                            "lineHeight": "1.6",
+                                            "fontWeight": "400"
+                                    }
+                            ],
+                            "display-lg-mobile": [
+                                    "36px",
+                                    {
+                                            "lineHeight": "1.2",
+                                            "fontWeight": "700"
+                                    }
+                            ],
+                            "headline-md": [
+                                    "32px",
+                                    {
+                                            "lineHeight": "1.3",
+                                            "fontWeight": "600"
+                                    }
+                            ],
+                            "body-lg": [
+                                    "18px",
+                                    {
+                                            "lineHeight": "1.6",
+                                            "fontWeight": "400"
+                                    }
+                            ]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(251, 249, 245, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(208, 197, 175, 0.3);
+            box-shadow: 0px 10px 30px rgba(26, 26, 26, 0.03);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex-col py-6 space-y-2 z-40">
+<div class="px-6 mb-8">
+<h1 class="font-headline-sm text-headline-sm text-primary">Aura Resin</h1>
+<p class="font-label-caps text-label-caps text-secondary mt-1">Admin Portal</p>
+</div>
+<div class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary rounded-lg duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="group_add">group_add</span>
+                Seller Approvals
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+                User Management
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Product Moderation
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="percent">percent</span>
+                Commissions
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+                Reports
+            </a>
+</div>
+<div class="px-4 mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors rounded-lg duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Header Area -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight">Management Overview</h2>
+<p class="font-body-lg text-body-lg text-secondary mt-2">Platform health and artisan moderation.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-highest text-on-surface px-4 py-2 rounded font-button text-button hover:bg-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export Data
+                </button>
+</div>
+</header>
+<!-- Top Widgets (Bento style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-section-gap">
+<!-- Widget 1 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-secondary">Total Platform GMV</span>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">$142,850</div>
+<div class="font-body-md text-body-md text-primary text-sm mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                        +12.5% this month
+                    </div>
+</div>
+</div>
+<!-- Widget 2 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-secondary">New Signups</span>
+<span class="material-symbols-outlined text-primary">person_add</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">342</div>
+<div class="font-body-md text-body-md text-secondary text-sm mt-1">
+                        48 pending approval
+                    </div>
+</div>
+</div>
+<!-- Widget 3 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-secondary">Refund Requests</span>
+<span class="material-symbols-outlined text-error">assignment_return</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">12</div>
+<div class="font-body-md text-body-md text-error text-sm mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                        Requires attention
+                    </div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+<!-- Main Content Area (Left 2 cols) -->
+<div class="lg:col-span-2 space-y-8">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6">Pending Seller Approvals</h3>
+<div class="space-y-4">
+<!-- Approval Card 1 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+<img class="w-16 h-16 rounded-full object-cover border border-outline-variant" data-alt="A portrait of an artisanal resin creator in a light-filled studio, wearing an apron. High quality, soft natural light, warm cream and gold tones, evoking a premium luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC09Lk6nhaMrFmTGLkETINR4wPCnfW625EYoeAQ9VJC0FFityYSvlGR5EzaBcOKzSGd4KdJauxJnxSJc064Ui5M3LteR-bTwOmlL3reG6JYISN88QwSTSH6XFa7UJYKGxs__qTvBHrIl7MzX08hWs9a6IDtmUjlM7cFtaKTj05CJGKpD7ji5LKrlBpM1thNfniqOYhSQW7oT4IJFTCyIH2x-cFElAt66lBHvZ9hL2FUrCZQFj8CgOGvwNsQGaiHa2JY1Hz0Uhs9f4M"/>
+<div class="flex-1">
+<h4 class="font-headline-sm text-[18px] text-on-surface">Elena Rostova</h4>
+<p class="font-body-md text-sm text-secondary">Specializes in botanical resin preservation. 5 years experience.</p>
+<div class="flex gap-2 mt-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-caps text-[10px] rounded">Portfolio Linked</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-caps text-[10px] rounded">ID Verified</span>
+</div>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none border border-inverse-surface text-inverse-surface hover:bg-surface-container transition-colors px-4 py-2 rounded font-button text-button">Reject</button>
+<button class="flex-1 sm:flex-none bg-inverse-surface text-on-primary hover:bg-primary transition-colors px-4 py-2 rounded font-button text-button">Approve</button>
+</div>
+</div>
+<!-- Approval Card 2 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+<img class="w-16 h-16 rounded-full object-cover border border-outline-variant" data-alt="A close up of hands pouring clear resin over dried gold flakes in a clean, minimalist workspace. Bright, high-end photography style with shallow depth of field, warm color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4qc5ZJcwOvqamp3IrBdCiKyZvhFAY_A4P6CzoqAcXN9dSrCC2f9b-EZql-wpkfBQlANero-Jc0aTj0HYX_wPhwMnrJzAFXWu9ahRhAYiy3T-zOE1NaYNPmQYXkB9xF-b2yw_VwO8i-oEb3ph6HWo0csn-0RPkVjNzpYk1BDVlsimmgcYCJ0npyHLYCI8d-XdHLAvl_qB7PtNn3WfmzrIK0PRV-9Hv6cSudo_tEXaaWO9jSzCA8wShkGYEJkA61Z-vxaL7v44xUzk"/>
+<div class="flex-1">
+<h4 class="font-headline-sm text-[18px] text-on-surface">Marcus Chen</h4>
+<p class="font-body-md text-sm text-secondary">Large scale geometric resin installations.</p>
+<div class="flex gap-2 mt-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-caps text-[10px] rounded">Portfolio Linked</span>
+</div>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none border border-inverse-surface text-inverse-surface hover:bg-surface-container transition-colors px-4 py-2 rounded font-button text-button">Reject</button>
+<button class="flex-1 sm:flex-none bg-inverse-surface text-on-primary hover:bg-primary transition-colors px-4 py-2 rounded font-button text-button">Approve</button>
+</div>
+</div>
+</div>
+<button class="mt-6 font-button text-button text-primary flex items-center gap-1 hover:opacity-80 transition-opacity">
+                        View All Pending (48) <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Sidebar Content (Right 1 col) -->
+<div class="space-y-8">
+<!-- Commission Settings -->
+<div class="glass-panel p-6 rounded-xl">
+<h3 class="font-headline-sm text-[20px] text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">settings</span>
+                        Commission Settings
+                    </h3>
+<form class="space-y-6">
+<div>
+<label class="block font-label-caps text-label-caps text-secondary mb-2">Global Platform Cut (%)</label>
+<input class="w-full bg-surface-container-low border-b border-outline-variant px-0 py-2 font-body-md text-on-surface focus:ring-0 focus:border-primary transition-colors bg-transparent border-t-0 border-l-0 border-r-0" type="number" value="15"/>
+<p class="font-body-md text-[12px] text-secondary mt-1">Applies to all new artisans by default.</p>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-secondary mb-2">Tiered Structures</label>
+<div class="space-y-3">
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded">
+<span class="font-body-md text-sm">Emerging Artist</span>
+<span class="font-headline-sm text-sm">18%</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded border border-primary/20">
+<span class="font-body-md text-sm">Standard Curated</span>
+<span class="font-headline-sm text-sm">15%</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface-container-low rounded">
+<span class="font-body-md text-sm">Master Artisan</span>
+<span class="font-headline-sm text-sm">10%</span>
+</div>
+</div>
+</div>
+<button class="w-full border border-inverse-surface text-inverse-surface hover:bg-surface-container transition-colors py-3 rounded font-button text-button" type="button">Manage Tiers</button>
+</form>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Resin - Seller Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#30312e",
+                        "outline-variant": "#d0c5af",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9f5",
+                        "surface-container": "#efeeea",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-secondary-container": "#636262",
+                        "surface-container-low": "#f5f3ef",
+                        "surface": "#fbf9f5",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#e2dfde",
+                        "on-tertiary-fixed": "#1d1c16",
+                        "on-primary-fixed": "#241a00",
+                        "inverse-on-surface": "#f2f0ed",
+                        "inverse-primary": "#e9c349",
+                        "surface-dim": "#dbdad6",
+                        "primary": "#735c00",
+                        "on-primary-container": "#554300",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#494740",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e7e2d8",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-highest": "#e4e2de",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fbf9f5",
+                        "on-secondary": "#ffffff",
+                        "outline": "#7f7663",
+                        "on-surface": "#1b1c1a",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#4d4635",
+                        "tertiary": "#615e57",
+                        "on-error-container": "#93000a",
+                        "secondary": "#5f5e5e",
+                        "primary-container": "#d4af37",
+                        "tertiary-container": "#b7b3aa",
+                        "on-background": "#1b1c1a",
+                        "primary-fixed": "#ffe088",
+                        "surface-tint": "#735c00",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "tertiary-fixed-dim": "#cac6bd",
+                        "surface-container-high": "#eae8e4",
+                        "surface-variant": "#e4e2de",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#47453e",
+                        "secondary-fixed": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "container-max": "1280px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "button": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(251, 249, 245, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(208, 197, 175, 0.3);
+            box-shadow: 0px 10px 30px rgba(26, 26, 26, 0.05);
+        }
+        
+        .nav-item-active {
+            background-color: theme('colors.primary');
+            color: theme('colors.on-primary');
+        }
+        
+        .nav-item-active .material-symbols-outlined {
+            color: theme('colors.on-primary');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex-col py-6 space-y-2 z-40">
+<div class="px-6 mb-8">
+<h1 class="font-headline-sm text-headline-sm text-primary mb-2">Artisan Studio</h1>
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A small, circular profile picture of an artisan creator in a well-lit studio. The lighting is soft and natural, casting gentle shadows. The overall tone is warm and professional, fitting a premium artisanal brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbcqIw8IGiRPJft5kXXYc8ev_u8u0q2YIjgO1rkFOneOQv6TId6Jn74Yj5WSfFjoNeJbRLkcv4wryZPKAM_TW8TLkSe2UJt8J3qCegQGiLuOis-Indu-eOK-aNNM0lskGcIZsLuUQfqVQi1wrwmXrxJYRvOkTi0hILPP9bnRsMGkZhmwSRDluWsX0-58X1QCKDCbJ0ZYHc4OhERKDcygTi5u2ig8tXSBBKnnWqPusNYvE3VC-0cz6QoSeye8jmQSVGvDoNTmLoTZ4"/>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface">Seller Profile</p>
+<p class="text-xs text-secondary">Master Creator</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg mx-2 bg-primary text-on-primary transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg mx-2 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors duration-200 ease-in-out group hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">palette</span>
+<span class="font-body-md text-body-md">My Artworks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg mx-2 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors duration-200 ease-in-out group hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-body-md text-body-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg mx-2 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors duration-200 ease-in-out group hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg mx-2 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors duration-200 ease-in-out group hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Payments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg mx-2 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors duration-200 ease-in-out group hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="px-6 py-4">
+<button class="w-full py-3 bg-inverse-surface text-primary-fixed font-button text-button rounded-DEFAULT hover:bg-primary hover:text-on-primary transition-all duration-300">
+                List New Art
+            </button>
+</div>
+<div class="px-4 mt-auto border-t border-outline-variant pt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg mx-2 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors duration-200 ease-in-out group hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="font-body-md text-sm">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg mx-2 text-secondary-fixed-dim hover:bg-surface-container-highest transition-colors duration-200 ease-in-out group hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span class="font-body-md text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-gutter md:p-margin-desktop max-w-[1600px] w-full">
+<!-- Header -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Dashboard Overview</h2>
+<p class="text-secondary font-body-md">Welcome back to your artisan studio.</p>
+</div>
+<!-- Quick Actions -->
+<div class="flex gap-4">
+<a class="px-6 py-3 border border-inverse-surface text-inverse-surface font-button text-button rounded-DEFAULT hover:bg-surface-container-high transition-all" href="#">
+                    Withdraw Funds
+                </a>
+<button class="px-6 py-3 bg-inverse-surface text-primary-fixed font-button text-button rounded-DEFAULT hover:bg-primary hover:text-on-primary transition-all shadow-[0px_10px_30px_rgba(26,26,26,0.05)]">
+                    List New Product
+                </button>
+</div>
+</header>
+<!-- Stats Row (Bento Style) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+<!-- Stat Card 1 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mr-4 -mt-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-label-caps text-label-caps text-secondary">Total Earnings</p>
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">$14,250.00</h3>
+<p class="text-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">trending_up</span>
+                        +12.5% from last month
+                    </p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mr-4 -mt-4 w-24 h-24 bg-outline-variant/10 rounded-full blur-2xl group-hover:bg-outline-variant/20 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-label-caps text-label-caps text-secondary">Active Orders</p>
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">24</h3>
+<p class="text-sm text-tertiary flex items-center gap-1">
+<span>8 pending fulfillment</span>
+</p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mr-4 -mt-4 w-24 h-24 bg-surface-container-highest/50 rounded-full blur-2xl group-hover:bg-surface-container-highest transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-label-caps text-label-caps text-secondary">Store Views</p>
+<span class="material-symbols-outlined text-primary">visibility</span>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">3,892</h3>
+<p class="text-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">trending_up</span>
+                        +5.2% this week
+                    </p>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="glass-panel p-6 rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 -mr-4 -mt-4 w-24 h-24 bg-primary-container/10 rounded-full blur-2xl group-hover:bg-primary-container/20 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-label-caps text-label-caps text-secondary">Average Rating</p>
+<span class="material-symbols-outlined text-primary">star</span>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">4.9</h3>
+<p class="text-sm text-tertiary flex items-center gap-1">
+<span>Based on 128 reviews</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Main Content Area: Charts & Tables -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Charts Section (Takes up 2/3 on desktop) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="glass-panel p-8 rounded-xl h-[400px] flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Monthly Earnings</h3>
+<div class="flex gap-2">
+<span class="font-label-caps text-label-caps bg-surface-container px-3 py-1 rounded-full text-secondary">YTD</span>
+<span class="font-label-caps text-label-caps bg-primary/10 text-primary px-3 py-1 rounded-full">6M</span>
+</div>
+</div>
+<!-- Simple CSS/HTML Bar Chart (Glassmorphic) -->
+<div class="flex-1 flex items-end justify-between gap-2 md:gap-4 relative pt-4">
+<!-- Y-axis guides -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none z-0">
+<div class="w-full border-t border-outline-variant/30 h-0"></div>
+<div class="w-full border-t border-outline-variant/30 h-0"></div>
+<div class="w-full border-t border-outline-variant/30 h-0"></div>
+<div class="w-full border-t border-outline-variant/30 h-0"></div>
+</div>
+<!-- Bars -->
+<div class="w-full h-[40%] bg-surface-container-highest/40 rounded-t-sm relative z-10 hover:bg-primary/20 transition-colors group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-caps text-[10px] bg-inverse-surface text-surface px-2 py-1 rounded transition-opacity pointer-events-none">$2k</div>
+</div>
+<div class="w-full h-[55%] bg-surface-container-highest/40 rounded-t-sm relative z-10 hover:bg-primary/20 transition-colors group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-caps text-[10px] bg-inverse-surface text-surface px-2 py-1 rounded transition-opacity pointer-events-none">$3.5k</div>
+</div>
+<div class="w-full h-[30%] bg-surface-container-highest/40 rounded-t-sm relative z-10 hover:bg-primary/20 transition-colors group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-caps text-[10px] bg-inverse-surface text-surface px-2 py-1 rounded transition-opacity pointer-events-none">$1.5k</div>
+</div>
+<div class="w-full h-[70%] bg-surface-container-highest/40 rounded-t-sm relative z-10 hover:bg-primary/20 transition-colors group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-caps text-[10px] bg-inverse-surface text-surface px-2 py-1 rounded transition-opacity pointer-events-none">$4.2k</div>
+</div>
+<div class="w-full h-[85%] bg-primary/40 rounded-t-sm relative z-10 border-t border-primary/30 hover:bg-primary/60 transition-colors group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-caps text-[10px] bg-inverse-surface text-surface px-2 py-1 rounded transition-opacity pointer-events-none">$5.8k</div>
+</div>
+<div class="w-full h-[60%] bg-surface-container-highest/40 rounded-t-sm relative z-10 hover:bg-primary/20 transition-colors group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 font-label-caps text-[10px] bg-inverse-surface text-surface px-2 py-1 rounded transition-opacity pointer-events-none">$3.8k</div>
+</div>
+</div>
+<!-- X-axis labels -->
+<div class="flex justify-between mt-4 px-2 text-xs text-secondary font-label-caps">
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span>Apr</span>
+<span class="text-primary font-bold">May</span>
+<span>Jun</span>
+</div>
+</div>
+</div>
+<!-- Recent Orders (Takes up 1/3 on desktop) -->
+<div class="lg:col-span-1">
+<div class="glass-panel p-6 rounded-xl h-full">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-[20px] text-on-surface">Recent Orders</h3>
+<a class="text-primary font-label-caps text-label-caps hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<!-- Order Item -->
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-lowest/50 rounded-lg transition-colors border border-transparent hover:border-outline-variant/30">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up macro shot of a resin art piece. Deep ocean blues fading into clear sections with suspended delicate gold leaf flakes. Soft, diffused gallery lighting emphasizing the depth and glossy texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbSAFLe0ZKRB4VzOJXzO3ZYXaK8qIVgsPCo8hT8lEa0f3p4qIJ9p1CJzI2AqlXJrNmZZMxeLZ47N_B0etkY6JH_KdG9T4JZDR2x5uprZcxqvkiTXJBPke3KdOHNjJ2VwtpHd97h2pMNQHeK0IkOB5QMSdd6n8if6gngH8w63kTU2SNDkFJ5MaVlu92U4mFKmV9yRLosBCz4AAtJA8vZzTimlLSXlvq_DFVa5gGV3mjnvt6sWoJClXhDYQ7PdESBFaNc0pS2rZh4o0"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold text-on-surface truncate">Oceanic Bloom Resin Table</p>
+<p class="text-xs text-secondary truncate">Order #ORD-8921</p>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-1 bg-surface-container-highest text-secondary text-[10px] font-label-caps rounded-sm mb-1">Pending</span>
+<p class="text-sm font-semibold text-primary">$850</p>
+</div>
+</div>
+<!-- Order Item -->
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-lowest/50 rounded-lg transition-colors border border-transparent hover:border-outline-variant/30">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A small, elegant resin coaster set. The design features embedded dried wildflowers in warm, autumnal colors against a slightly milky, translucent background. High-key, natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1UkXaOpqRItiFwifG6q9ckP9kov4_coazDXHit_92rOINR9cSRNrIDD0Psm2Jnnsfg0tIi0q7F23pWx5kqzGcS57IPE4WNem9FE1M2GYeZXBxiARDK82zIj7IzyHjNe1NBD1rKQ1lHYMBObu_4-MtugRn9ixcbTjO_JsxuYEdUqcNAP3qlWjuXfyELMP-jEEWm22OHvaYqP1r1MwVAVYKLZw31AeM_RerF00rkgBOF2wru40OaBxgTuAzBWj9W3vExDrDd1NYMDg"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold text-on-surface truncate">Wildflower Coaster Set</p>
+<p class="text-xs text-secondary truncate">Order #ORD-8920</p>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-1 bg-primary/10 text-primary text-[10px] font-label-caps rounded-sm mb-1">Processing</span>
+<p class="text-sm font-semibold text-primary">$120</p>
+</div>
+</div>
+<!-- Order Item -->
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-lowest/50 rounded-lg transition-colors border border-transparent hover:border-outline-variant/30">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A large, abstract wall art piece made of resin. The piece mimics a geode, with layers of deep black, sparkling charcoal, and a metallic silver edge. Minimalist luxury styling, soft spotlighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBbW7Ltr8aZOGcJmIWsBi819rer_zLYnsrpOIIBV-vCpsW-88mIGb-WpRROj23ScMLbAPHm4i-zJz5n8HmUo-oVI0YfRZAaoHqRn1vq_8vXO0rRiTcqNHoFUgxBOLX7eqF2k5uaq05QyD4sYOCoNuH2uH-wnW98SIlXfM8AK-4hi9jDKulttrUnbLDe_ve9tdcWDcEygvQZaFJenJH0h8tBr3-YP4N_ABkuMha6SIZV8atid7zN2EGo8DyumGx7JWYP9spZLB0Hzo"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold text-on-surface truncate">Obsidian Geode Wall Art</p>
+<p class="text-xs text-secondary truncate">Order #ORD-8915</p>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-1 bg-[#e7e2d8] text-tertiary text-[10px] font-label-caps rounded-sm mb-1">Shipped</span>
+<p class="text-sm font-semibold text-primary">$1,200</p>
+</div>
+</div>
+<!-- Order Item -->
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-lowest/50 rounded-lg transition-colors border border-transparent hover:border-outline-variant/30">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A delicate resin jewelry piece, a pendant. Inside the clear resin is a single, perfectly preserved fern leaf. The setting is minimalist, resting on a smooth cream stone surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIgZVEGpjz3Cg34AVtpfA63FAsfSVzEr6VutYUopnkkh3RXPM1OYHpME5yYV2BO0wLNArN-I2EZc2gOT1ZcOmEYQWzCW4pB4ElyemGgxnHwuwQt3XmC50L6OhewocWwABBtKXa8bhtrB3BH0skUJu7gnEKeF8PhupdLaMXSqYWlJapGrPUehr5LAaRSESMp-h0gsBD-Gml1lYhvPFcakJs0npoFT7ThPjA7256Bk-0gSOXX8V5SPP85pxht9W3TXmeb8a-RGTxdxo"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold text-on-surface truncate">Preserved Fern Pendant</p>
+<p class="text-xs text-secondary truncate">Order #ORD-8902</p>
+</div>
+<div class="text-right">
+<span class="inline-block px-2 py-1 bg-surface-container text-secondary text-[10px] font-label-caps rounded-sm mb-1">Delivered</span>
+<p class="text-sm font-semibold text-primary">$85</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shop - Aura Resin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#30312e",
+                        "outline-variant": "#d0c5af",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9f5",
+                        "surface-container": "#efeeea",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-secondary-container": "#636262",
+                        "surface-container-low": "#f5f3ef",
+                        "surface": "#fbf9f5",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#e2dfde",
+                        "on-tertiary-fixed": "#1d1c16",
+                        "on-primary-fixed": "#241a00",
+                        "inverse-on-surface": "#f2f0ed",
+                        "inverse-primary": "#e9c349",
+                        "surface-dim": "#dbdad6",
+                        "primary": "#735c00",
+                        "on-primary-container": "#554300",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#494740",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e7e2d8",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-highest": "#e4e2de",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fbf9f5",
+                        "on-secondary": "#ffffff",
+                        "outline": "#7f7663",
+                        "on-surface": "#1b1c1a",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#4d4635",
+                        "tertiary": "#615e57",
+                        "on-error-container": "#93000a",
+                        "secondary": "#5f5e5e",
+                        "primary-container": "#d4af37",
+                        "tertiary-container": "#b7b3aa",
+                        "on-background": "#1b1c1a",
+                        "primary-fixed": "#ffe088",
+                        "surface-tint": "#735c00",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "tertiary-fixed-dim": "#cac6bd",
+                        "surface-container-high": "#eae8e4",
+                        "surface-variant": "#e4e2de",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#47453e",
+                        "secondary-fixed": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "container-max": "1280px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "button": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(251, 249, 245, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(208, 197, 175, 0.3);
+            box-shadow: 0px 10px 30px rgba(26, 26, 26, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Scrollbar for Sidebar */
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: theme('colors.surface-dim');
+            border-radius: 4px;
+        }
+        
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: theme('colors.primary');
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: theme('colors.surface-container-high');
+            border-radius: 2px;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar JSON Component -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-[0px_10px_30px_rgba(26,26,26,0.05)]">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<!-- Brand -->
+<a class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight" href="#">Aura Resin</a>
+<!-- Navigation Links (Hidden on mobile, flex on md) -->
+<nav class="hidden md:flex items-center space-x-8 font-label-caps text-label-caps">
+<!-- Gallery is Active for Shop -->
+<a class="text-primary border-b-2 border-primary pb-1 transition-transform active:scale-95 hover:opacity-80 transition-all" href="#">Gallery</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300 transition-transform active:scale-95 hover:opacity-80 transition-all" href="#">Artists</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300 transition-transform active:scale-95 hover:opacity-80 transition-all" href="#">Custom Pieces</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300 transition-transform active:scale-95 hover:opacity-80 transition-all" href="#">About</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center space-x-4 text-primary">
+<button aria-label="Search" class="hover:opacity-80 transition-all transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button aria-label="shopping_cart" class="hover:opacity-80 transition-all transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button aria-label="person" class="hidden md:block hover:opacity-80 transition-all transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<!-- Mobile Menu Toggle -->
+<button aria-label="Menu" class="md:hidden hover:opacity-80 transition-all transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[100px] pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Header & Breadcrumbs -->
+<div class="mb-8 md:mb-12">
+<nav aria-label="Breadcrumb" class="flex items-center text-secondary font-label-caps text-label-caps mb-4">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined mx-2 text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary">Gallery</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-end justify-between">
+<div>
+<h1 class="font-display-lg text-display-lg md:font-display-lg md:text-display-lg font-display-lg-mobile text-display-lg-mobile text-on-surface mb-2">Curated Gallery</h1>
+<p class="text-secondary">Discover unique, handcrafted resin art pieces.</p>
+</div>
+<div class="mt-4 md:mt-0 text-secondary font-body-md text-body-md">
+                    1,240 Results
+                </div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-gutter">
+<!-- Sidebar / Filters -->
+<aside class="w-full md:w-64 flex-shrink-0 sidebar-scroll max-h-[calc(100vh-140px)] md:sticky md:top-[120px] overflow-y-auto pr-4">
+<!-- Filter Section: Category -->
+<div class="mb-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 pb-2 border-b border-surface-container-high">Categories</h3>
+<ul class="space-y-3 font-body-md text-body-md">
+<li>
+<label class="flex items-center cursor-pointer group">
+<input checked="" class="form-checkbox h-4 w-4 text-primary rounded border-outline focus:ring-primary-container bg-transparent transition duration-150 ease-in-out" type="checkbox"/>
+<span class="ml-3 text-on-surface group-hover:text-primary transition-colors">All Artworks</span>
+</label>
+</li>
+<li>
+<label class="flex items-center cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded border-outline focus:ring-primary-container bg-transparent transition duration-150 ease-in-out" type="checkbox"/>
+<span class="ml-3 text-secondary group-hover:text-on-surface transition-colors">Clocks</span>
+</label>
+</li>
+<li>
+<label class="flex items-center cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded border-outline focus:ring-primary-container bg-transparent transition duration-150 ease-in-out" type="checkbox"/>
+<span class="ml-3 text-secondary group-hover:text-on-surface transition-colors">Name Plates</span>
+</label>
+</li>
+<li>
+<label class="flex items-center cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded border-outline focus:ring-primary-container bg-transparent transition duration-150 ease-in-out" type="checkbox"/>
+<span class="ml-3 text-secondary group-hover:text-on-surface transition-colors">Geode Art</span>
+</label>
+</li>
+<li>
+<label class="flex items-center cursor-pointer group">
+<input class="form-checkbox h-4 w-4 text-primary rounded border-outline focus:ring-primary-container bg-transparent transition duration-150 ease-in-out" type="checkbox"/>
+<span class="ml-3 text-secondary group-hover:text-on-surface transition-colors">Trays &amp; Coasters</span>
+</label>
+</li>
+</ul>
+</div>
+<!-- Filter Section: Price Range -->
+<div class="mb-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 pb-2 border-b border-surface-container-high">Price Range</h3>
+<div class="px-2">
+<input class="w-full" max="50000" min="1000" type="range" value="25000"/>
+<div class="flex justify-between mt-2 text-secondary font-label-caps text-label-caps">
+<span>₹1,000</span>
+<span>₹50,000+</span>
+</div>
+</div>
+</div>
+<!-- Filter Section: Material Accents -->
+<div class="mb-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 pb-2 border-b border-surface-container-high">Materials</h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1 bg-surface-container-high text-on-surface rounded-full font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container transition-colors">Gold Flakes</button>
+<button class="px-3 py-1 bg-primary-container text-on-primary-container rounded-full font-label-caps text-label-caps transition-colors">Dried Petals</button>
+<button class="px-3 py-1 bg-surface-container-high text-on-surface rounded-full font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container transition-colors">Crystals</button>
+<button class="px-3 py-1 bg-surface-container-high text-on-surface rounded-full font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container transition-colors">Ocean Sand</button>
+</div>
+</div>
+<!-- Filter Section: Rating -->
+<div class="mb-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 pb-2 border-b border-surface-container-high">Rating</h3>
+<ul class="space-y-3 font-body-md text-body-md">
+<li>
+<label class="flex items-center cursor-pointer group">
+<input class="form-radio h-4 w-4 text-primary border-outline focus:ring-primary-container bg-transparent transition duration-150 ease-in-out" name="rating" type="radio"/>
+<span class="ml-3 flex items-center text-secondary group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-surface-dim text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="ml-1">&amp; Up</span>
+</span>
+</label>
+</li>
+<li>
+<label class="flex items-center cursor-pointer group">
+<input class="form-radio h-4 w-4 text-primary border-outline focus:ring-primary-container bg-transparent transition duration-150 ease-in-out" name="rating" type="radio"/>
+<span class="ml-3 flex items-center text-secondary group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-surface-dim text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-surface-dim text-[18px]" data-icon="star" data-weight="fill">star</span>
+<span class="ml-1">&amp; Up</span>
+</span>
+</label>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Product Grid -->
+<div class="flex-grow">
+<!-- Active Filters & Sort -->
+<div class="flex flex-wrap items-center justify-between mb-6 gap-4">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-caps text-label-caps text-secondary mr-2">Active Filters:</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-caps font-label-caps bg-surface-container-high text-on-surface">
+                            Dried Petals
+                            <button class="ml-2 hover:text-error transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-[14px]" data-icon="close">close</span>
+</button>
+</span>
+<button class="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors underline decoration-transparent hover:decoration-primary underline-offset-4">Clear All</button>
+</div>
+<div class="flex items-center">
+<span class="font-label-caps text-label-caps text-secondary mr-2">Sort By:</span>
+<select %237f7663\"="" 0="" 24="" 24\"="" class="bg-transparent border-none text-on-surface font-body-md text-body-md focus:ring-0 cursor-pointer py-1 pl-0 pr-8 bg-no-repeat" height='\"24\"' style="background-image: url('data:image/svg+xml;utf8,&lt;svg fill=\" viewbox='\"0' width='\"24\"' xmlns='\"http://www.w3.org/2000/svg\"'>'); background-position: right center;"&gt;
+                            <option>Recommended</option>
+<option>Newest Arrivals</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+</select>
+</div>
+</div>
+<!-- Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Product Card 1 -->
+<article class="glass-card rounded-xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Oceanic Resin Clock" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A stunning, high-quality photograph of a circular resin wall clock. The clock features a mesmerizing ocean wave design, combining deep navy blue, vibrant turquoise, and sparkling white seafoam details. The resin has a high-gloss, glass-like finish, catching soft, natural light in a pristine, minimalist gallery setting. The overall aesthetic is luxurious, calm, and artisanal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4vdLD5j25prtMZWAF1KKiCZhebjZmnsb8j6CrTRcfJxT1tQg9Dtz4A7fG9l949mvdr6D3QmQbussb9gLY-wA3eubdwCjLi1rNi5U8H5Y8ictx0kS6-T99_y8zoCHXIS8yL8qzCfmkmMvXSonco36WHQ9Jiehqn3KfjUCw3HDYT8yeqA5XEGr9HI97nFwKwxE0PEl18YpmNuxsTit3Z8ln-wd2FCj956bWyYrJboeVm5HecZBTYpBnMcKfRe_aUfoBQwdFekRncwE"/>
+<!-- Favorite FAB (Contextual) -->
+<button aria-label="Add to favorites" class="absolute top-4 right-4 h-10 w-10 bg-surface/80 backdrop-blur-md rounded-full flex items-center justify-center text-secondary hover:text-primary hover:bg-surface transition-all duration-300 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">Wall Clocks</span>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-caps text-label-caps ml-1">4.9</span>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1 truncate">Oceanic Resin Clock</h2>
+<p class="font-body-md text-body-md text-secondary mb-4 flex-grow line-clamp-2">Artisan: Maya Sharma</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-sm text-headline-sm text-primary">₹12,500</span>
+<button class="h-10 px-4 bg-inverse-surface text-on-primary rounded font-button text-button hover:bg-primary-container hover:text-on-primary-container transition-colors">Add to Cart</button>
+</div>
+</div>
+</article>
+<!-- Product Card 2 -->
+<article class="glass-card rounded-xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Blush &amp; Gold Nameplate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A close-up, premium shot of a custom resin nameplate. The piece is rectangular with elegant gold flakes embedded within crystal-clear and soft blush-pink resin. The typography on the nameplate is a sophisticated serif font. The lighting highlights the depth and layered texture of the resin, set against a clean, light-mode background. The mood is bespoke and elegant." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcNF-rvtrXtLMz227apoYOETng-hzSAOm-rwqPtST5aMyYOJFkRk5OznHCc5faDp61VYDxa33B-yyUGPLfcXUJH4eWuW396dh36-yLFQcIBVaMmdWKccryyiYpNEd0lmrtyBfVEEq5eDCZNfutgbYReStiMqiRu7BdVeVA-OSVmLdGDMVJnv-DNZ-TsvM3LQ4ZeeHk4lUzn5nCFblJYtlvK7MDeII5cMwmnYmu2jbdxR1xPkoVh9G3a2N9fiqd-feP2G4jRAyPlpw"/>
+<button aria-label="Add to favorites" class="absolute top-4 right-4 h-10 w-10 bg-surface/80 backdrop-blur-md rounded-full flex items-center justify-center text-secondary hover:text-primary hover:bg-surface transition-all duration-300 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<!-- Badge -->
+<div class="absolute top-4 left-4 px-2 py-1 bg-surface/80 backdrop-blur-md text-on-surface font-label-caps text-label-caps rounded">Bestseller</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">Name Plates</span>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-caps text-label-caps ml-1">5.0</span>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1 truncate">Blush &amp; Gold Plate</h2>
+<p class="font-body-md text-body-md text-secondary mb-4 flex-grow line-clamp-2">Artisan: Studio Kintsugi</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-sm text-headline-sm text-primary">₹4,200</span>
+<button class="h-10 px-4 bg-inverse-surface text-on-primary rounded font-button text-button hover:bg-primary-container hover:text-on-primary-container transition-colors">Customize</button>
+</div>
+</div>
+</article>
+<!-- Product Card 3 -->
+<article class="glass-card rounded-xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Botanical Coaster Set" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="An exquisite set of four resin coasters arranged elegantly on a light wooden surface. The coasters feature real pressed dried botanicals and delicate ferns encased in perfectly clear resin with a subtle amber tint. Soft, diffused daylight casts gentle shadows, emphasizing the natural, organic flow of the design and the high-end artisanal craftsmanship. Minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgPgE6Je6sOw0aTrNJGA2meoERcRw-PNrkAlLBA8wTXkMciHNPGSsYKXQLbwG0STZf2mRCEQltL67L4rCRlWnL4nzx1vJPTyw_X18aX8_L3oueXWJN3hCImUPjnSdDj4jmYmUifIBoYLdgBgugSvnZxwoPQuxa-G0b-0rn--Lr2p-eQD5rgmNNook7-7npPBDBVLIkyqnccsKH6FH3o_5a5tiF0opU67sm8Q9cuoVcs9rtcKy-U2142VpQw8f4unyeLqyTw3tuwpU"/>
+<button aria-label="Add to favorites" class="absolute top-4 right-4 h-10 w-10 bg-surface/80 backdrop-blur-md rounded-full flex items-center justify-center text-secondary hover:text-primary hover:bg-surface transition-all duration-300 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">Coasters</span>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-caps text-label-caps ml-1">4.8</span>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1 truncate">Botanical Fern Set</h2>
+<p class="font-body-md text-body-md text-secondary mb-4 flex-grow line-clamp-2">Artisan: Earth &amp; Resin</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-sm text-headline-sm text-primary">₹2,800</span>
+<button class="h-10 px-4 bg-inverse-surface text-on-primary rounded font-button text-button hover:bg-primary-container hover:text-on-primary-container transition-colors">Add to Cart</button>
+</div>
+</div>
+</article>
+<!-- Product Card 4 -->
+<article class="glass-card rounded-xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Emerald Geode Wall Art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A large, striking geode-inspired resin wall art piece. It combines deep emerald greens, stark blacks, and brilliant gold leaf detailing that mimics natural stone formations. The artwork has multi-dimensional layers creating incredible depth, polished to a high shine. Photographed straight-on against a pristine white gallery wall, conveying quiet luxury and high-impact design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxZBBna1U5uW5NBvjHrMl704GCY2id2mR0S_Z1wthvA3OFPTCI43k-mNGnN8pBRDQTg84cNQFe4vJNLNH8WPTe_o61sgNENXT2lP8bmQhjCAizFhUGJxADcjx5fxwMGQCEhdozjb4z4kUM0D-oIO80JuoGMOKaC0cSBwSF9sUKV4ohhbti6df58rLqbymJBBvvYNK4PGogFKMJexQkHa1qCKaJvgJoQvGhiBn7i4lvuaW5o3eQ16HLy9y4iT1rvbiDafkWFPpUzIc"/>
+<button aria-label="Add to favorites" class="absolute top-4 right-4 h-10 w-10 bg-surface/80 backdrop-blur-md rounded-full flex items-center justify-center text-secondary hover:text-primary hover:bg-surface transition-all duration-300 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">Wall Art</span>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-caps text-label-caps ml-1">5.0</span>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1 truncate">Emerald Geode</h2>
+<p class="font-body-md text-body-md text-secondary mb-4 flex-grow line-clamp-2">Artisan: Maya Sharma</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-sm text-headline-sm text-primary">₹35,000</span>
+<button class="h-10 px-4 bg-inverse-surface text-on-primary rounded font-button text-button hover:bg-primary-container hover:text-on-primary-container transition-colors">Add to Cart</button>
+</div>
+</div>
+</article>
+<!-- Product Card 5 -->
+<article class="glass-card rounded-xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300 flex flex-col opacity-60">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Midnight Bronze Tray" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out grayscale-[20%]" data-alt="A minimalist, modern resin serving tray. The tray features a sleek matte black resin base with a subtle swirl of metallic bronze. It has sleek brass handles. The tray is styled elegantly on a clean, light countertop. The image conveys sophistication, high-end homeware, and artisanal precision in a light, atmospheric setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1zvhFjI_X8NSKlL17MPiM-6JGFEiBo8i3OUPEXYd3Yy3orNzsyuS2Jw9NXTKVo5PDkKoIxVDxJkF2UPnca23iwspQTDsI5tc2qzN2pj_LBOPV99r4h5wtmJ135sU8Fwn02Z-lcf58MAIh3zCQw6ztvnUoeUk89JZ6hxFnI2KL_Y0nnbiEqUBlkKKhWF9kaVrUmjlG6pPiKkDe1GAWyLmDQf8fjK5OM0kdubVSLGhqtzaeOigEQ1JvoQ6eaJ6e-Tkr0rt2hp_E6gY"/>
+<!-- Out of Stock Overlay -->
+<div class="absolute inset-0 bg-surface/40 backdrop-blur-sm flex items-center justify-center">
+<span class="px-4 py-2 bg-inverse-surface text-on-primary font-label-caps text-label-caps rounded">Out of Stock</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">Trays</span>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-caps text-label-caps ml-1">4.7</span>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1 truncate">Midnight Bronze Tray</h2>
+<p class="font-body-md text-body-md text-secondary mb-4 flex-grow line-clamp-2">Artisan: Studio Kintsugi</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-sm text-headline-sm text-primary">₹6,500</span>
+<button class="h-10 px-4 bg-transparent border border-outline text-on-surface rounded font-button text-button hover:border-primary hover:text-primary transition-colors">Notify Me</button>
+</div>
+</div>
+</article>
+<!-- Product Card 6 -->
+<article class="glass-card rounded-xl overflow-hidden group hover:-translate-y-1 transition-transform duration-300 flex flex-col">
+<div class="relative aspect-square overflow-hidden bg-surface-container">
+<img alt="Timekeeper Jewelry Box" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A delicate resin jewelry box with a lid. The resin is crystal clear, suspending tiny, intricate watch gears and delicate silver flakes, giving it a subtle steampunk yet elegant vibe. The box rests on a crisp white surface with soft, diffused lighting that catches the reflections of the embedded metal pieces. Premium, calm, light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANqOFOlUPfWCJ8GHTVaV9mjIWZ6Z3y1uzXWihtCY-YT_aMWKdKkicz6zKzk6h1K4aIVUaX7ump9XzwMgfdSUERgHUXCoyv5TjXUum2iMHqyK5-_PpSH5xcyJZkTf1BUs566hVuJEvL8du3Dj8vG6wz5vGrH85OR0BTfaeQlzkaFkpmDzKhbBkXruXSFmSPiwHtsPPm3QGB3Ypebn-qp9nHD8cbfoKmkNMFy1nghkwSLMGsVWzYk5n-WBPXQgTfvl5YKB4IUbzG0gk"/>
+<button aria-label="Add to favorites" class="absolute top-4 right-4 h-10 w-10 bg-surface/80 backdrop-blur-md rounded-full flex items-center justify-center text-secondary hover:text-primary hover:bg-surface transition-all duration-300 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">Accessories</span>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill">star</span>
+<span class="font-label-caps text-label-caps ml-1">4.9</span>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1 truncate">Timekeeper Box</h2>
+<p class="font-body-md text-body-md text-secondary mb-4 flex-grow line-clamp-2">Artisan: Nova Designs</p>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-headline-sm text-headline-sm text-primary">₹5,200</span>
+<button class="h-10 px-4 bg-inverse-surface text-on-primary rounded font-button text-button hover:bg-primary-container hover:text-on-primary-container transition-colors">Add to Cart</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="mt-16 flex flex-col items-center">
+<button class="mb-8 px-8 py-3 border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-all duration-300 rounded font-button text-button group flex items-center bg-transparent">
+                        Load More Artworks
+                        <span class="material-symbols-outlined ml-2 group-hover:translate-y-1 transition-transform" data-icon="expand_more">expand_more</span>
+</button>
+<nav aria-label="Pagination" class="flex items-center space-x-2">
+<button aria-label="Previous page" class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container-high hover:text-primary transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button aria-current="page" class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary font-body-md text-body-md transition-colors">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container-high hover:text-primary font-body-md text-body-md transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container-high hover:text-primary font-body-md text-body-md transition-colors">3</button>
+<span class="text-secondary px-2">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container-high hover:text-primary font-body-md text-body-md transition-colors">12</button>
+<button aria-label="Next page" class="w-10 h-10 flex items-center justify-center rounded-full text-secondary hover:bg-surface-container-high hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer JSON Component -->
+<footer class="w-full py-section-gap bg-surface-container-highest mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1 flex flex-col items-start">
+<a class="font-display-lg text-display-lg text-primary mb-4" href="#">Aura Resin</a>
+<p class="font-body-md text-body-md text-secondary">© 2024 Aura Resin. Curated Artisanal Excellence.</p>
+</div>
+<div class="col-span-1 md:col-span-3 flex flex-col md:flex-row justify-end items-start md:items-center space-y-4 md:space-y-0 md:space-x-8 font-body-md text-body-md">
+<!-- No active navigation in footer typically, using inactive styles -->
+<a class="text-secondary hover:text-primary transition-colors hover:text-primary transition-all opacity-100" href="#">The Brand Story</a>
+<a class="text-secondary hover:text-primary transition-colors hover:text-primary transition-all opacity-100" href="#">Newsletter</a>
+<a class="text-secondary hover:text-primary transition-colors hover:text-primary transition-all opacity-100" href="#">Support</a>
+<a class="text-secondary hover:text-primary transition-colors hover:text-primary transition-all opacity-100" href="#">Artisan Terms</a>
+<a class="text-secondary hover:text-primary transition-colors hover:text-primary transition-all opacity-100" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

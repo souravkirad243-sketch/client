@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Resin - Elevate Your Space with Artisanal Resin</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from instructions -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#30312e",
+                        "outline-variant": "#d0c5af",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9f5",
+                        "surface-container": "#efeeea",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-secondary-container": "#636262",
+                        "surface-container-low": "#f5f3ef",
+                        "surface": "#fbf9f5",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#e2dfde",
+                        "on-tertiary-fixed": "#1d1c16",
+                        "on-primary-fixed": "#241a00",
+                        "inverse-on-surface": "#f2f0ed",
+                        "inverse-primary": "#e9c349",
+                        "surface-dim": "#dbdad6",
+                        "primary": "#735c00",
+                        "on-primary-container": "#554300",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#494740",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#e7e2d8",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-container-highest": "#e4e2de",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fbf9f5",
+                        "on-secondary": "#ffffff",
+                        "outline": "#7f7663",
+                        "on-surface": "#1b1c1a",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#4d4635",
+                        "tertiary": "#615e57",
+                        "on-error-container": "#93000a",
+                        "secondary": "#5f5e5e",
+                        "primary-container": "#d4af37",
+                        "tertiary-container": "#b7b3aa",
+                        "on-background": "#1b1c1a",
+                        "primary-fixed": "#ffe088",
+                        "surface-tint": "#735c00",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "tertiary-fixed-dim": "#cac6bd",
+                        "surface-container-high": "#eae8e4",
+                        "surface-variant": "#e4e2de",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#47453e",
+                        "secondary-fixed": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "container-max": "1280px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "button": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Utilities */
+        .glass-panel {
+            background: rgba(251, 249, 245, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(208, 197, 175, 0.3);
+            box-shadow: 0px 10px 30px rgba(26, 26, 26, 0.05);
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gold-underline-hover {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .gold-underline-hover::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: theme('colors.primary');
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        
+        .gold-underline-hover:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Hide scrollbar for horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm shadow-[0px_10px_30px_rgba(26,26,26,0.05)]">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<!-- Brand Logo -->
+<div class="hidden md:block font-display-lg text-display-lg text-primary tracking-tight">Aura Resin</div>
+<div class="md:hidden font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">Aura Resin</div>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex space-x-8 font-label-caps text-label-caps">
+<!-- Using Intent: Home page is browsing, Gallery is closest fit for primary browsing tab -->
+<a class="text-primary border-b-2 border-primary pb-1 transition-transform active:scale-95" href="#">Gallery</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300 transition-transform active:scale-95 gold-underline-hover" href="#">Artists</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300 transition-transform active:scale-95 gold-underline-hover" href="#">Custom Pieces</a>
+<a class="text-secondary hover:text-primary transition-colors duration-300 transition-transform active:scale-95 gold-underline-hover" href="#">About</a>
+</nav>
+<!-- Trailing Icons -->
+<div class="flex space-x-6">
+<button class="text-on-surface hover:opacity-80 transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+</button>
+<button class="text-on-surface hover:opacity-80 transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-[100px]"> <!-- Offset for fixed header -->
+<!-- Hero Section -->
+<section class="relative h-[870px] min-h-[600px] w-full flex items-center justify-center px-margin-mobile md:px-margin-desktop overflow-hidden">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0">
+<div class="bg-cover bg-center w-full h-full" data-alt="A large, incredibly detailed high-end photograph of a premium artisanal resin wall clock. The clock features a swirling, organic blend of deep charcoal, translucent amber, and shimmering gold flakes. It is mounted against a pristine, minimalist cream-colored gallery wall. The lighting is soft and diffused, highlighting the glossy, glass-like texture of the resin and casting subtle, elegant shadows. The mood is sophisticated, luxurious, and calm, evoking a 'quiet luxury' aesthetic perfectly suited for a discerning collector's home." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCAajRo3es2WXQkBKlDpM_3DZGOQgdG5VhvRxjNSz6kKawsBNJ6WqP0j8CpdxpdUgwmRAwtnBpyt2zWtYhtpy2fGwdd5hJ-D4dC3pItKgZD7UvKeWTb63P-JrMnxa0lNi7Z_rbsucFoHbo9weM-DBIF-aR9zCpZahQseovAw6UkVWFCgWAKVPNx6IhT8u2O05ZADBZTRnQ2fKlslONupltPLgXfECI_gFH2WRH-4Z5YGiLhqIX2N6xQeAFv0IKdNHKIA6KpC6G7ld0')"></div>
+<!-- Gradient Overlay for text readability -->
+<div class="absolute inset-0 bg-gradient-to-r from-background/80 via-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-6 lg:col-span-5 flex flex-col justify-center items-start fade-in-up">
+<h1 class="hidden md:block font-display-lg text-display-lg text-on-surface mb-6">Elevate Your Space with Artisanal Resin</h1>
+<h1 class="md:hidden font-display-lg-mobile text-display-lg-mobile text-on-surface mb-4">Elevate Your Space with Artisanal Resin</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-md">
+                        Discover curated, hand-poured creations that preserve memory and define luxury.
+                    </p>
+<button class="bg-inverse-surface text-primary-fixed font-button text-button py-4 px-8 rounded hover:bg-primary hover:text-on-primary transition-colors duration-300">
+                        Shop the Collection
+                    </button>
+</div>
+</div>
+</section>
+<!-- Trust Signals Section -->
+<section class="bg-surface-container-low py-12 px-margin-mobile md:px-margin-desktop border-y border-outline-variant/30">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-16 fade-in-up">
+<div class="flex items-center space-x-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">favorite</span>
+<span class="font-label-caps text-label-caps tracking-widest">Handmade with Love</span>
+</div>
+<div class="flex items-center space-x-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">lock</span>
+<span class="font-label-caps text-label-caps tracking-widest">Secure Payments</span>
+</div>
+<div class="flex items-center space-x-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">public</span>
+<span class="font-label-caps text-label-caps tracking-widest">Worldwide Shipping</span>
+</div>
+</div>
+</section>
+<!-- Featured Categories (Bento Grid) -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-12 fade-in-up">
+<h2 class="hidden md:block font-headline-md text-headline-md text-on-surface">Curated Collections</h2>
+<h2 class="md:hidden font-headline-sm text-headline-sm text-on-surface">Curated Collections</h2>
+<a class="font-label-caps text-label-caps text-primary hover:opacity-80 transition-opacity gold-underline-hover" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter h-auto md:h-[600px] fade-in-up">
+<!-- Large Item 1 -->
+<div class="md:col-span-8 relative group overflow-hidden rounded bg-surface-container-high h-[300px] md:h-full cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A meticulously crafted resin name plate resting on a textured linen surface. The name plate features crystal clear resin encapsulating delicate dried white florals and subtle gold leaf accents. The edges are raw and organic. The lighting is bright and natural, creating a soft, elegant glow that highlights the transparency and luxury of the piece. The overall color palette is cream, soft gold, and natural white." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrkpVgFLDt13gnKGvG1c4m5U8ggf13MKzSAh7D4fgFi3JXBUw76wpnkE8LZhHmTzCkUl2EMkKzp5RUYLzmk0kP_AYsRFsupy7U-PmHjNDBsagaF3j1EbQkUPtR_m6PKT7tcEpfGV739LrlqZbi-_mTSM6y6VWYJ-wF-NweQipZb5ElU4_X91icHR4BLDYFwiQ8ZDA4OujFgk5jz-2LYvL820Djm9hIrqHPsfOCztD5x8N_Wisree5WjAghLzOjkel_tWsyv1F59Xg')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6 z-10">
+<span class="inline-block bg-surface-container-low text-on-surface font-label-caps text-label-caps py-1 px-3 mb-2 rounded-sm">Featured</span>
+<h3 class="font-headline-sm text-headline-sm text-surface-container-lowest">Bespoke Name Plates</h3>
+</div>
+</div>
+<div class="md:col-span-4 flex flex-col gap-gutter h-[600px] md:h-full">
+<!-- Small Item 1 -->
+<div class="relative group overflow-hidden rounded bg-surface-container-high flex-1 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="An elegant artisanal resin serving tray displayed on a polished concrete countertop. The tray has a deep, swirling ocean-blue base with wisps of white foam-like patterns, framed by brushed brass handles. Soft, ambient gallery lighting reflects off the flawless, high-gloss surface. The surrounding setting is minimal and clean, emphasizing the tray as a premium, functional piece of art." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAm-JiCPLlxVwZEWsnQ-EjIMMDi0egdvndqum5QJywKBbmWNGkOMkxGmnUm-E8W9ivK3_PIJQC21og3dIYQGcEa2XaV_Wb50dgOMiCkbBXAggGYAnsrgpa_zi7iRh80GCTyWYcP-E9-mOdt3rZeM_hJGUM7690Q077ZhBzoRe36Er-Y-UXOiwUl3aFxex755nFH8hhN3vPbDwt0GIR-BwOeSo17RtHBT5ACeYddRHqRivx_aY-jKoAgGs2WgXKCaSG0RnQjgfIRFso')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6 z-10">
+<h3 class="font-headline-sm text-headline-sm text-surface-container-lowest">Resin Trays</h3>
+</div>
+</div>
+<!-- Small Item 2 -->
+<div class="relative group overflow-hidden rounded bg-surface-container-high flex-1 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A close-up view of premium resin coasters designed as wedding gifts. They feature a milky white base with embedded delicate rose petals and a rim painted in luxurious gold. They sit elegantly on top of a soft, cream-colored silk fabric. The lighting is warm and romantic, highlighting the intricate details of the floral inclusions and the smooth, reflective finish of the resin." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_9xYX_xIh3CGRgHLCM2FJ_XOhEJ43lGjtt0D_O-X3ZcpqTzv_lP66QKAJVCqJXXAMQqgHX5dQQhqM3ut58_MqRMxXBC3SJ2ebiykhSPxNW80LIpwN3D3QhZKLUFqzFsTD9Mt3W9QEWAaDRhqfgcdh-OZU8LWTxfE6yCF2oc9pfKPjJOHHGAdXvCG7-Ahz6KI2uqREe8n8z6qMlGkXWY_rs7g4NPXwFRo8FCvIN42KQjIQecJLJShWG80aLUnbd5BULzk2tpiIojc')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6 z-10">
+<h3 class="font-headline-sm text-headline-sm text-surface-container-lowest">Wedding Gifts</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending Now (Glassmorphic Cards) -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low/50 relative overflow-hidden">
+<!-- Decorative background element to enhance glass effect -->
+<div class="absolute top-1/4 left-[-10%] w-[40%] h-[50%] bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="max-w-container-max mx-auto relative z-10">
+<div class="flex flex-col items-center mb-16 fade-in-up">
+<span class="font-label-caps text-label-caps text-primary mb-4 tracking-widest">The Collection</span>
+<h2 class="hidden md:block font-headline-md text-headline-md text-on-surface">Trending Masterpieces</h2>
+<h2 class="md:hidden font-headline-sm text-headline-sm text-on-surface">Trending Masterpieces</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter fade-in-up delay-100">
+<!-- Card 1 -->
+<div class="glass-panel rounded-lg p-4 flex flex-col group cursor-pointer hover:-translate-y-2 transition-transform duration-300">
+<div class="relative aspect-[4/5] rounded overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A vertical, highly detailed image of a minimalist resin wall clock. The clock face is a mesmerizing blend of deep, translucent obsidian and smoky grey resin, with sleek, minimalist gold hands. It is photographed straight-on against a perfectly smooth cream background. The lighting is pristine and even, highlighting the liquid-like depth of the dark resin against the bright setting. Elegant and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXjN4Z7sEnOvOl4XXWayA8R8Ox0_SwylWvshNL2J1n9QEwz_2awmmaVgINID6v75v5h2wysaz8adCTd0TpYZrb7LWcjvzsLXkHK8hStwtYoZcs_TLYoMEBxVNJ7A2-OePHp8ngs_iKQY-DgGEgI4WWXXqexanvE8HSONDPji3HGjy8S6d2QE2wL-srdB9up8mBWkWycAIC_ApAolucdrO2HafACvv8S3EnQgXayiz5CNwYHSI7-kh0AXtEwcB_dpj9h23Vm7ipFcI"/>
+</div>
+<div class="flex flex-col flex-grow">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2">Clocks</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Obsidian Flow Timepiece</h3>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-body-md text-body-md text-primary font-semibold">$240</span>
+<button class="text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel rounded-lg p-4 flex flex-col group cursor-pointer hover:-translate-y-2 transition-transform duration-300">
+<div class="relative aspect-[4/5] rounded overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A beautifully crafted, circular resin side table top. The design mimics a slice of a geode, with concentric rings of crystal clear resin, crushed glass, and deep emerald green pigments. The piece rests in a bright, sunlit room with soft shadows cast upon a light oak wood floor. The aesthetic is luxurious, natural, and intricate, emphasizing the artistry of the resin pour." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFj6ilD2BwcyXF30o3i2-7lbWjPUFDgKpsyAYHrpNKzthpMXVpEh6S9gqHV8GutFPmZj2vOFlKf72UB0ntiMLrFAoSgq9paGJoA1OpzLJwfkcCh6YG5wlyNpKcXrqu5uq5OKCZOaSbQlwSDtecimCUIWuUxNquMWi1xtkzc2-vLvwPXqEOFn9kFGFO1vn4KtuVtbIEliogoScuAh81rpLuaq_Ezl17ri-p5vrx2gm3Yipikb-7EhMYWwbp22dRZe7w9P7ruwncBpA"/>
+<div class="absolute top-3 right-3">
+<span class="bg-surface/80 backdrop-blur-sm text-on-surface font-label-caps text-label-caps py-1 px-2 rounded-sm text-[10px]">New</span>
+</div>
+</div>
+<div class="flex flex-col flex-grow">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2">Furniture</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Emerald Geode Table</h3>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-body-md text-body-md text-primary font-semibold">$580</span>
+<button class="text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel rounded-lg p-4 flex flex-col group cursor-pointer hover:-translate-y-2 transition-transform duration-300">
+<div class="relative aspect-[4/5] rounded overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A set of four square resin coasters designed to look like polished white marble with delicate veins of pure gold leaf running through them. They are neatly stacked on a clean, light beige surface next to a delicate minimalist gold spoon. The lighting is high-key and sophisticated, emphasizing the smooth, premium finish of the coasters and the contrast of the gold against the white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJSGoqSKcnjKiCxq_ILN06Hk2otKXriLr0UBpg52HkJiC6pwzDZZuBIty6z7P_xHxagwAhpzg6bTtftMmPtJEkqHnE_BowX-GfQW1HBTHfTPy58pZKBDJTJbuPN0iDA8TcTgqhyp5gH-JS-AbVPgvZUtwCcquszU1kFr_zl9PsozAsV6Jc5DVMMXHPxyeSz_mRLI2nH016E9BMuVIWIOVOddt0vhm1jdp4eWuj5ybnWw1JEiiINNr0v4QWqs96hifknbjYx0_nmvc"/>
+</div>
+<div class="flex flex-col flex-grow">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2">Home Accents</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Marble &amp; Gold Coasters</h3>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-body-md text-body-md text-primary font-semibold">$85</span>
+<button class="text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="glass-panel rounded-lg p-4 flex flex-col group cursor-pointer hover:-translate-y-2 transition-transform duration-300">
+<div class="relative aspect-[4/5] rounded overflow-hidden mb-4 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A large, abstract resin wall art piece featuring a fluid mix of pearl white, soft blush pink, and metallic rose gold hues. The surface has a wet, glossy look, capturing reflections of the soft, ambient lighting in a minimalist gallery setting. The piece is unframed, allowing the organic flow of the resin to stand out against a stark white wall. The mood is calm, modern, and highly artistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjgajorfJKXzSWL6NL1Wn_-j80X5H0FoU9xIKPs04jBmFHvKF9RH3ssPlwCY47HQPvrZAaqCrhdjWWLDmEkqlmcbDvjA4rbYtosRHPuSG9wPyHbwx9tsGED64zzh0MB6_0skim_NcOrfZpp2NdvaJQimIs-zUG9zJ_DVkKnWJWr9mSth3faAju4iFKgOpEuGR6L4wg1dB4ZKTA27iWmWvspvTsxSr3rKxkBxg2xmnkI_FEz1MDRX9LmV6V3X6McnWONklpSIsOu_c"/>
+</div>
+<div class="flex flex-col flex-grow">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2">Wall Art</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Blush Pearl Canvas</h3>
+<div class="mt-auto flex justify-between items-center">
+<span class="font-body-md text-body-md text-primary font-semibold">$420</span>
+<button class="text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component from JSON -->
+<footer class="w-full py-section-gap bg-surface-container-highest">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Brand Column -->
+<div class="col-span-1 md:col-span-1 flex flex-col items-start mb-8 md:mb-0">
+<span class="font-display-lg text-display-lg text-primary mb-4 block">Aura Resin</span>
+<p class="font-body-md text-body-md text-secondary">© 2024 Aura Resin. Curated Artisanal Excellence.</p>
+</div>
+<!-- Links Columns - Distributing the provided links array -->
+<div class="col-span-1 flex flex-col space-y-4">
+<a class="font-body-md text-body-md text-secondary hover:text-primary transition-all opacity-100" href="#">The Brand Story</a>
+<a class="font-body-md text-body-md text-secondary hover:text-primary transition-all opacity-100" href="#">Newsletter</a>
+</div>
+<div class="col-span-1 flex flex-col space-y-4">
+<a class="font-body-md text-body-md text-secondary hover:text-primary transition-all opacity-100" href="#">Support</a>
+<a class="font-body-md text-body-md text-secondary hover:text-primary transition-all opacity-100" href="#">Artisan Terms</a>
+</div>
+<div class="col-span-1 flex flex-col space-y-4">
+<a class="font-body-md text-body-md text-secondary hover:text-primary transition-all opacity-100" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+<!-- Intersection Observer for Fade-in Animations -->
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body></html>
